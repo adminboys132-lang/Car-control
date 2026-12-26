@@ -1,0 +1,41 @@
+name: Build Controller APK
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["**.md"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip project
+        run: |
+          if ls *.zip >/dev/null 2>&1; then
+            for z in *.zip; do unzip -o "$z" -x ".github/*"; rm "$z"; done
+            git config user.name "github-actions"
+            git config user.email "actions@github.com"
+            git add -A
+            git commit -m "Unzip project"
+            git push
+          fi
+      - uses: actions/setup-java@v4
+        if: hashFiles('settings.gradle') != ''
+        with: { distribution: temurin, java-version: "17" }
+      - uses: gradle/actions/setup-gradle@v4
+        if: hashFiles('settings.gradle') != ''
+        with: { gradle-version: "8.7" }
+      - uses: actions/cache@v4
+        if: hashFiles('settings.gradle') != ''
+        with: { path: ~/.android/debug.keystore, key: debug-keystore-v1 }
+      - name: Build and release
+        if: hashFiles('settings.gradle') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gradle --no-daemon assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk PASS-FIRE-Controller-v1.03.apk
+          gh release view v1.03 >/dev/null 2>&1 || gh release create v1.03 --title "PASS FIRE Controller v1.03" --notes "APK" --target "$(git rev-parse HEAD)"
+          gh release upload v1.03 PASS-FIRE-Controller-v1.03.apk --clobber
