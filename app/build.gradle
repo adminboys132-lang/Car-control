@@ -1,0 +1,13 @@
+plugins { id "com.android.application" }
+android {
+    namespace "com.passfire.controller"
+    compileSdk 34
+    defaultConfig {
+        applicationId "com.passfire.controller"
+        minSdk 24
+        targetSdk 34
+        versionCode 4
+        versionName "1.03"
+    }
+}
+dependencies { implementation "androidx.webkit:webkit:1.11.0" }

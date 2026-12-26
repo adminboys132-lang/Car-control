@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PASS FIRE Controller</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>राजा</h1><div id="status">लोड हो रहा है…</div></header>
+<nav><button data-tab="players" class="on">👥 खिलाड़ी</button><button data-tab="items">🤖 3D अपलोड</button><button data-tab="tasks">📋 टास्क</button><button data-tab="news">📢 घोषणा</button><button data-tab="setup">⚙️ सेटिंग</button></nav>
+<main id="view"></main>
+<div id="sheet"><div class="box"><button id="close">✕</button><div id="sheetBody"></div></div></div>
+<div id="preview"><canvas id="pv"></canvas><button id="pvClose">✕</button>
+  <div id="pvTools"><button data-pv="in">🔍+</button><button data-pv="out">🔍−</button><button data-pv="up">⬆️</button><button data-pv="down">⬇️</button><button data-pv="turn">⟳</button></div>
+  <div id="pvEmotes"></div></div>
+<script src="js/store.js"></script><script src="js/gl.js"></script><script src="js/glb.js"></script><script src="js/net.js"></script>
+<script src="js/logic.js"></script><script src="js/github.js"></script><script src="js/controller.js"></script>
+</body></html>
